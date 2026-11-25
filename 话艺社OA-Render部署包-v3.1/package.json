@@ -1,0 +1,18 @@
+{
+  "name": "huayishe-oa",
+  "version": "3.1.0",
+  "private": true,
+  "description": "话艺社 OA 协同管理系统（Node 22 + PostgreSQL 快照 + Cloudflare R2）",
+  "scripts": {
+    "start": "node server.js",
+    "seed:cloud": "node scripts/seed-cloud.js",
+    "push:cloud": "node scripts/push-cloud.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1177.0",
+    "pg": "^8.23.1"
+  }
+}

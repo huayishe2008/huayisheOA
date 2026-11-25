@@ -1,0 +1,19 @@
+[Unit]
+Description=Huayishe OA (Node.js v3)
+After=network.target
+
+[Service]
+Type=simple
+User=oa
+WorkingDirectory=/opt/chuanmei-oa
+Environment=PORT=5273
+ExecStart=/usr/bin/node /opt/chuanmei-oa/server.js
+Restart=always
+RestartSec=5
+# 安全加固（按需调整）
+NoPrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/chuanmei-oa/data
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#004098" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="话艺社 OA" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<title>话艺社 OA · 黄冈师范学院传媒与影视学院</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23004098'/%3E%3Ctext x='16' y='24' font-size='19' fill='%23ffffff' text-anchor='middle' font-family='sans-serif'%3EO%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="app.css" />
+<link rel="stylesheet" href="oa.css" />
+</head>
+<body>
+
+<!-- ========== 登录 / 注册 ========== -->
+<div id="loginRoot" class="login-page">
+  <div class="login-bg-slogan" aria-hidden="true"><span>通言悟语</span><span>话艺明智</span></div>
+
+  <div class="login-brand">
+    <div class="lb-insignia">
+      <div class="lb-mark">话</div>
+      <div class="lb-inst">黄冈师范学院 · 传媒与影视学院<br /><b>话艺社</b></div>
+    </div>
+    <h1 class="lb-slogan"><span>通言悟语</span><span>话艺明智</span></h1>
+    <div class="lb-en">TONG YAN WU YU · HUA YI MING ZHI</div>
+    <div class="lb-rule"></div>
+    <p class="lb-note">以言传道，以艺明智。话艺社协同办公平台，<br />让每一次拍摄、对接与申报，都有迹可循。</p>
+    <div class="lb-seal" aria-hidden="true">话艺</div>
+  </div>
+
+  <div class="login-card">
+    <div class="mark">话</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <h2>话艺社 <span>OA</span></h2>
+      <span class="login-badge">v3.1 · 2026.11</span>
+    </div>
+    <div class="desc">黄冈师范学院传媒与影视学院　/　协同办公系统</div>
+
+    <div id="loginForm" style="display:flex;flex-direction:column;gap:12px">
+      <div class="field">
+        <label for="lgUser">账号</label>
+        <input class="input" id="lgUser" autocomplete="username" placeholder="如 libaiye" />
+      </div>
+      <div class="field">
+        <label for="lgPass">密码</label>
+        <input class="input" id="lgPass" type="password" autocomplete="current-password" placeholder="初始密码 Oa@123456" />
+      </div>
+      <div id="loginErr" class="tip bad" style="display:none"></div>
+      <button class="btn btn-primary" id="btnLogin">登录</button>
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)">
+        <a href="#" id="btnHelp">使用说明</a>
+        <a href="#" id="btnGoRegister">申请加入（注册）</a>
+      </div>
+    </div>
+
+    <div id="regForm" style="display:none;flex-direction:column;gap:12px">
+      <div class="field"><label>姓名</label><input class="input" id="rgName" placeholder="真实姓名，用于账号显示" /></div>
+      <div class="field"><label>手机号</label><input class="input" id="rgPhone" placeholder="11 位手机号" /></div>
+      <div class="field"><label>邮箱（可选）</label><input class="input" id="rgEmail" placeholder="name@example.com" /></div>
+      <div id="rgOrg" style="display:grid;gap:12px"></div>
+      <div class="field"><label>备注（可选）</label><input class="input" id="rgNote" placeholder="如：擅长剪辑 / 摄影 / 文案" /></div>
+      <div id="regErr" class="tip bad" style="display:none"></div>
+      <button class="btn btn-primary" id="btnRegister">提交注册申请</button>
+      <div style="text-align:center;font-size:12.5px"><a href="#" id="btnBackLogin">返回登录</a></div>
+    </div>
+
+    <div class="login-tips">
+      初始密码 <b>Oa@123456</b>，首次登录须修改<br />
+      账号由办公室统一分配，忘记密码请联系办公室重置
+    </div>
+  </div>
+</div>
+
+<!-- ========== 主应用 ========== -->
+<div id="appRoot" class="shell" hidden>
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="gantt.js"></script>
+<script src="js/core.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/work.js"></script>
+<script src="js/modules.js"></script>
+</body>
+</html>
+
