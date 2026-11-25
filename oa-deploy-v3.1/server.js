@@ -1593,17 +1593,28 @@ const STATIC = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset
 
 function readBody(req) {
   return new Promise((resolve, reject) => {
-    let size = 0;
     const chunks = [];
-    req.on('data', (c) => {
-      size += c.length;
-      if (size > MAX_BODY) { reject(Object.assign(new Error('请求体过大'), { code: 413 })); req.destroy(); return; }
-      chunks.push(c);
+    let total = 0;
+    req.on('data', (chunk) => {
+      chunks.push(chunk);
+      total += chunk.length;
+      if(total > MAX_BODY){
+        reject(Object.assign(new Error('请求体过大'), {code:413}));
+        req.destroy();
+        return;
+      }
     });
-    req.on('end', () => {
-      const raw = Buffer.concat(chunks).toString('utf8');
-      if (!raw) return resolve({});
-      try { resolve(JSON.parse(raw)); } catch { resolve({ _raw: raw }); }
+    req.on('end', ()=>{
+      const rawBuf = Buffer.concat(chunks);
+      if(rawBuf.length === 0){
+        return resolve({});
+      }
+      try{
+        const rawStr = rawBuf.toString('utf8');
+        resolve(JSON.parse(rawStr));
+      }catch(err){
+        resolve({_raw: rawBuf.toString('utf8')});
+      }
     });
     req.on('error', reject);
   });
