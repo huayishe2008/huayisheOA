@@ -1,0 +1,11 @@
+name = "huayishe-oa-cron"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+OA_BASE_URL = "https://oa.example.com"
+
+# 敏感值不要写进仓库：wrangler secret put CRON_SECRET
+# [triggers] 也可在 Dashboard 的 Cron Triggers 中配置
+[triggers]
+crons = ["0 0 * * 1", "0 0 1 * *"]

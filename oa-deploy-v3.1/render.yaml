@@ -1,0 +1,57 @@
+# Render Blueprint：Node Web Service + Neon PostgreSQL + Cloudflare R2
+# 用法：把仓库推到 GitHub，在 Render 选择 New > Blueprint，指向本文件。
+# 标了 sync: false 的变量不会写进仓库，首次创建时由 Render 提示你逐项填写。
+services:
+  - type: web
+    name: huayishe-oa
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: OA_STORE_STRICT
+        value: "1"
+      - key: PGSSLMODE
+        value: require
+      - key: TZ
+        value: Asia/Shanghai
+
+      # Neon：使用带 sslmode=require 的连接串；也可用 Neon 的 pooled 连接串。
+      - key: DATABASE_URL
+        sync: false
+
+      # 鉴权签名密钥：至少 32 字节随机值。已有 JWT_SECRET 时也可只填 JWT_SECRET。
+      - key: OA_SECRET
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+
+      # 定时任务与快照导入密钥，建议各自独立随机。
+      - key: CRON_SECRET
+        sync: false
+      - key: IMPORT_SECRET
+        sync: false
+
+      # Cloudflare R2（S3 兼容）；桶保持私有，下载由 OA 服务端鉴权代理。
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET
+        sync: false
+      # 仅切换到 Backblaze B2 / Supabase Storage 等 S3 兼容服务时才需要下面两项。
+      - key: R2_ENDPOINT
+        sync: false
+      - key: R2_REGION
+        sync: false
+      # 可选：仅当你给桶绑定了公开域名时填写；私有桶留空即可。
+      - key: R2_PUBLIC_BASE_URL
+        sync: false

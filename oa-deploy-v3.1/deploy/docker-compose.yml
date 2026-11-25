@@ -1,0 +1,13 @@
+services:
+  oa:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: chuanmei-oa
+    restart: unless-stopped
+    ports:
+      - "5273:5273"
+    environment:
+      - PORT=5273
+    volumes:
+      - ../data:/app/data
