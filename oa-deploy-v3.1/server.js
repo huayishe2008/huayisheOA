@@ -16,7 +16,6 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const FILE_DIR = path.join(store.DATA_DIR, 'files');
 const DAY = 86400000;
 const MAX_BODY = 40 * 1024 * 1024;
-const MAX_BODY = 40 * 1024 * 1024;
 const REQUIRE_R2 = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true' || process.env.OA_REQUIRE_R2 === '1';
 
 const db = () => store.get();
